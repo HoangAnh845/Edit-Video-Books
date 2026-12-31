@@ -251,7 +251,7 @@ if CCS:
 
 # 4. chữ
 F = CC["font"]
-FM = {"path": fx.MONTSERRAT, "id": "7415664293070343429", "name": "Montserrat", "px": 51.2}   # phong-cach_22-12; px đo từ TLH_28_v2 (scale 1 ≈ 51px)
+FM = {"path": fx.MONTSERRAT, "id": "7415664293070343429", "name": "Montserrat", "px": 51.2}   # bang-xanh-anh-dan-phu-de-nhay-chu; px đo từ TLH_28_v2 (scale 1 ≈ 51px)
 
 
 def rgb(c): return [round(c[0] / 255, 4), round(c[1] / 255, 4), round(c[2] / 255, 4)]
@@ -314,10 +314,19 @@ for i, (st, lines, *o) in enumerate(C):   # o = [kiểu, cy, cỡ] riêng của 
     for j, l in enumerate(out):
         runs += ([("\n", None)] if j else []) + runs_of(l)
     cy = o[1] or (CS.get("cy_cta", 1640) if st >= CTA else CS.get("cy", 1300)); sty = o[0] or CS.get("style")
-    if sty == "hopvang":   # hộp vàng chữ đen (phong-cach_22-12_1)
+    if sty == "hopvang":   # hộp vàng chữ đen (ba-y-nen-ke-o-hop-vang)
         text_seg(TT, st, en, [(t, (15, 15, 15)) for t, _ in runs], CW / 2, cy, o[2] or csz, bg=("#FFD800", 1.0, 0.35), base_rgb=(15, 15, 15))
         continue
+    if sty in ("tin", "hoptrang", "vangdo"):   # ban-tin-de-thi-bay-sai
+        z = o[2] or csz
+        if sty == "vangdo": text_seg(TT, st, en, [(t, (255, 226, 40)) for t, _ in runs], CW / 2, cy, z, stroke=(150, 18, 22), stroke_w=0.12)
+        elif sty == "tin": text_seg(TT, st, en, runs, CW / 2, cy, z, bg=("#0C2054", 0.94, 0.2))
+        else: text_seg(TT, st, en, [(t, (15, 15, 15)) for t, _ in runs], CW / 2, cy, z, bg=("#FFFFFF", 1.0, 0.35), base_rgb=(15, 15, 15))
+        continue
     osw = CS.get("style") == "oswald"   # phụ đề Oswald viền đen mảnh (người dùng đặt 0.056 ở TLH_26_v2)
+    if CS.get("style") == "mont":   # Montserrat trắng viền xanh đen, không hộp
+        text_seg(TT, st, en, runs, CW / 2, cy, o[2] or csz, stroke=(8, 12, 28), stroke_w=0.08, F=FM)
+        continue
     if CS.get("style") == "nhay":
         text_seg(TT, st, en, runs, CW / 2, cy, csz, stroke=(0, 0, 0), stroke_w=0.1, F=FM, italic=True)
         continue

@@ -57,7 +57,22 @@ Mở thư mục `Edit-Video-Books` bằng Claude Code rồi gõ, ví dụ:
 
 Claude sẽ hỏi phần còn thiếu, gửi 5 kiểu hook để chọn, rồi dựng. Video xong nằm trong `xuat\`.
 
-## 5. Cập nhật bản mới
+## 5. Cảnh AI bằng Google Flow (không bắt buộc)
+
+Thêm dòng `Cảnh AI: có` vào lệnh để Claude tạo ảnh nhân vật, bối cảnh rồi làm video Veo/Omni từ ảnh đó:
+
+```
+/edit-video-sach Dựng video trong thuc-thi\TLH\TLH_2, phong cách mặc định, Cảnh AI: có
+```
+
+Cần có:
+
+- Tài khoản Google dùng được [Flow](https://flow.google.com) và còn credit. Ảnh 0 credit, video tốn credit của chính bạn.
+- Công cụ [flow-mcp](https://github.com/GTAI-1/flow-mcp) (bên thứ ba), cài theo hướng dẫn trong kho đó.
+
+Claude luôn gửi ảnh để duyệt và báo tổng credit, chờ bạn đồng ý rồi mới tạo video. Chưa cài flow-mcp thì Claude viết sẵn prompt để bạn tự dán vào Flow. Bìa, trang sách và công thức nên dùng clip quay thật vì AI hay viết sai chữ.
+
+## 6. Cập nhật bản mới
 
 ```powershell
 git pull

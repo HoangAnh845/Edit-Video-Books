@@ -34,18 +34,26 @@
 ## do-hoa-giai-thich-nen-xanh-tim (mã cũ cat-ghep-010)
 - Phong cách do-hoa-giai-thich-nen-xanh-tim – đồ họa giải thích nền xanh tím (mẫu `thuc-thi\TLH\TLH_14\ke-hoach.json` sinh bởi `_tmp\plan15.py`, vẽ bằng `SK\kk.py`): khóa `explainer` = `{"fonts": {"black","bold"}, "box": [x0,y0,x1,y1], "gfx": [[st, en, kind, {params}, anim?, sfx?]], "bubbles": [[giây, "chữ *cụm cam*"]]}`; cảnh nằm trong khung bo góc trên nền xanh tím, `"file": null` = chỉ nền. gfx kind: `corner`, `series`, `title`, `sub`, `frame`, `chip`, `steps` (thanh bước 1–2–3, `on`/`done`), `summary` (thẻ "Chụp màn hình nhé"), `row_check`, `pink`, `podium`, `qmark`, `confetti`, `image`. Phụ đề = bong bóng thoại cạnh nhân vật (`bubbles`, tự xuống dòng). Chi tiết: `GOC\phong-cach\do-hoa-giai-thich-nen-xanh-tim.md`. anim `up` (trồi từ dưới lên) dùng được cho mọi phần tử. `scenes[j].dim` > 1 làm sáng cảnh quá tối.
 
-## phong-cach_22-12 (bản chuẩn người dùng `xuat\TLH_28_v2.mp4`; mẫu `thuc-thi\TLH\TLH_28\ke-hoach.json`, sinh bởi `_tmp\plan.py`)
+## bang-xanh-anh-dan-phu-de-nhay-chu (bản chuẩn người dùng `xuat\TLH_28_v2.mp4`; mẫu `thuc-thi\TLH\TLH_28\ke-hoach.json`, sinh bởi `_tmp\plan.py`)
 - `caption_style.style: "nhay"`: phụ đề in hoa nghiêng Montserrat, không hộp; mỗi từ đang đọc = 1 khối `captions` với `[vang:TỪ]` trong cụm 1–3 chữ. Trên CapCut cũng là từng khối, sửa 1 cụm phải sửa mọi khối của cụm.
 - `mtexts`: `[st, en, text, cx, cy, size, "trang"|"vang"|"dai-vang"|"dai-do"|"dai-cam", anim?, sfx?]` chữ Montserrat viền xanh (dai-* = có dải màu); xuất CapCut thành chữ sửa được.
 - CapCut: `scenes[j].cc_dur` = độ dài chuyển cảnh riêng; `cc_sfx` thêm khóa `glitch_logo`. Cỡ Montserrat: 51.2px ≈ scale 1 (đo từ TLH_28_v2).
 - `music.off: true`: chưa có nhạc nền (MP4 chỉ giọng + hiệu ứng, CapCut không có track nhạc).
 - `images` anim `static` (lớp nền, kim đồng hồ từng khung) xuất CapCut không gắn rõ dần. Muốn làm tối/sáng cảnh mà CapCut giữ được: lớp đen 50% trong `images`, hoặc clip làm sẵn (`dim` không mang sang).
 
-## phong-cach_22-12_1 (3:4; mẫu `thuc-thi\TLH\TLH_29\ke-hoach.json`, sinh bởi `_tmp\plan.py`)
+## ba-y-nen-ke-o-hop-vang (3:4; mẫu `thuc-thi\TLH\TLH_29\ke-hoach.json`, sinh bởi `_tmp\plan.py`)
 - `captions`: `[giây, [dòng…], kiểu?, cy?, cỡ?]` – kiểu/vị trí riêng từng câu (null = theo `caption_style`); dòng rỗng `[]` = tạm ẩn phụ đề. Kiểu mới `hopvang` = hộp vàng bo góc chữ đen Oswald.
 - `mtexts` thêm loại Oswald: `o-vang`, `o-trang`, `o-do` (viền đen), `o-hop-vang`, `o-hop-do` (hộp bo góc). Xuất CapCut thành chữ sửa được.
 - Thẻ dạng bài chuyển động = ảnh `static` nối tiếp từng khung (`lop\the*.png`, `lop\hang*.png`).
 
+## bai-giang-tieng-anh-icon-net-nen-xanh-dem (mẫu `thuc-thi\TA-THCS\TA-THCS_2\_tmp\plan.py`)
+- Không có khóa riêng trong ke-hoach.json: `plan.py` khai báo từng cảnh (tiêu đề theo giây, `els`, `clip`, `chip`, `prog`) và gọi `bt.render_all` vẽ thành `_tmp\canh\cNN.mp4`; `scenes` trỏ tới các file đó, `trans` null. dung.py lo giọng, nhạc, hiệu ứng, phụ đề `caption_style.style: "mont"`.
+- `els` kind: `text`, `pill` (có `move`, `pulse`), `icon` (tên trong `bt.ICONS`), `road`, `rect`, `arrow`, `line`, `ring`; `hold: true` = không mờ ở cuối cảnh. Thêm từ TLH_32 (mẫu `thuc-thi\TLH\TLH_32\_tmp\plan.py`): kind `card`, `pause`, `clock`; `text`/`pill` có `dim_at` [t1, t2, độ mờ còn lại], `rot` [t1, t2, độ]; cảnh có `freeze` (giây đứng hình: mất màu, viền đỏ); icon `nguoi`, `co-dich`, `kinh-lup`, `roi`. `clip`: `file, src, crop [x,y,w], box, lead`.
+- Bản CapCut: đồ họa nằm liền trong clip cảnh; phụ đề, nhạc, giọng sửa được.
+
 ## Kiểu hook có khóa riêng
 - `bar_chart` (hook so sánh điểm, mẫu `thuc-thi\TLH\TLH_11\ke-hoach.json` sinh bởi `_tmp\plan12.py`): `{"start","end","base","axis":[x1,x2],"unit","bar_w","bars":[[tên, giá trị, [r,g,b], giây mọc, giây hiện số, x]],"titles":[[giây, chữ, cy, cỡ, [r,g,b]]],"emoji":[giây, ký tự, cx, cy, cỡ]}` – trục trắng, cột bo góc mọc lên (tiếng whoosh), số nảy trên đỉnh; cảnh nền nên `dim` 0.5. Chỉ dùng con số có trong lời đọc. Hồ sơ kiểu hook: `GOC\hook\bieu-do-cot-tut.md`.
 - `journey` (hook hành trình, mẫu `thuc-thi\TLH\TLH_10\ke-hoach.json` sinh bởi `_tmp\plan11.py`): `{"start","end","y","x1","x2","stops":[[giây, nhãn, [r,g,b], x]],"titles":[[giây, chữ, cy, cỡ, [r,g,b]]],"image":{"file","w","h","dy"}}` – đường kẻ trắng, chấm mốc nảy theo lời, ảnh (bìa sổ) trượt từ mốc này sang mốc kế. Hồ sơ: `GOC\hook\hanh-trinh-3-nam.md`.
+
+## ban-tin-de-thi-bay-sai (mẫu `thuc-thi\TLH\TLH_34\ke-hoach.json`, sinh bởi `_tmp\plan.py`; đồ họa `_tmp\ve-canh.py`)
+- Kiểu phụ đề mới cho `captions[i][2]`: `tin` (thanh xanh đậm vạch vàng), `hoptrang` (hộp trắng chữ đen), `vangdo` (Oswald vàng viền đỏ + trắng). `capcut.py` có nhánh riêng, chữ sửa được (không có vạch vàng và viền trắng ngoài); chưa chạy thử trên CapCut.

@@ -5,16 +5,19 @@ description: "Dựng video ngắn dọc quảng cáo sách/sản phẩm ra MP4 h
 
 # Edit video sách / sản phẩm
 
-Skill dùng chung cho mọi cuốn sách, sản phẩm, kịch bản và phong cách, chỉ làm **dạng cắt ghép theo giọng đọc** (dạng câu chuyện AI/Veo đã bỏ 14/12/2026). Thông tin sản phẩm (tên, giá, đối tượng, nỗi đau, lợi ích, "Không được nói"…) và phần riêng của dựng video (thư viện clip, ảnh, phong cách hay dùng) nằm trong `san-pham\<ma>.md` (xem mục Hồ sơ sản phẩm) và **hồ sơ phong cách**, không nằm trong skill. Đầu ra luôn là một file MP4 hoàn chỉnh.
+Skill dùng chung cho mọi cuốn sách, sản phẩm, kịch bản và phong cách, làm **dạng cắt ghép theo giọng đọc**; khi cần có thể tạo thêm **cảnh AI bằng Google Flow** (ảnh → video Veo/Omni, thêm lại 30/12/2026) rồi ghép vào, theo `tham-chieu-flow.md`. Thông tin sản phẩm (tên, giá, đối tượng, nỗi đau, lợi ích, "Không được nói"…) và phần riêng của dựng video (thư viện clip, ảnh, phong cách hay dùng) nằm trong `san-pham\<ma>.md` (xem mục Hồ sơ sản phẩm) và **hồ sơ phong cách**, không nằm trong skill. Đầu ra luôn là một file MP4 hoàn chỉnh.
 
 Bộ script dựng nằm trong `scripts\` cạnh file này (gọi là `SK`):
 - `SK\whisper_words.py` – mốc thời gian từng từ (faster-whisper).
 - `SK\dung.py` – dựng toàn bộ video cắt ghép từ `ke-hoach.json` (cảnh, chuyển cảnh, hook, phụ đề, nhãn, nhạc, hiệu ứng âm thanh, xuất).
 - `SK\fx.py` – vẽ chữ/emoji/nhãn có hiệu ứng nảy (dùng bởi dung.py).
 - `SK\nhac.py` – tự tạo nhạc nền (piano ấm áp, vui-hồi hộp, nhẹ nhàng) + hiệu ứng âm thanh (không bản quyền).
+- `SK\bt.py` – vẽ cảnh cho phong cách bai-giang-tieng-anh-icon-net-nen-xanh-dem (gọi từ `_tmp\plan.py`, xem tham-chieu-ke-hoach.md).
 - `SK\pod.py`, `SK\neo.py`, `SK\kk.py` – vẽ đồ họa riêng cho phong cách podcast-loi-khuyen-nen-toi, neon-do-hoa-chia-phan, do-hoa-giai-thich-nen-xanh-tim (dung.py tự gọi khi ke-hoach.json có khóa `podcast` / `neon` / `explainer`).
 
 Khóa `ke-hoach.json` riêng của từng phong cách và kiểu hook nằm ở `tham-chieu-ke-hoach.md` cạnh file này; chỉ đọc mục cần dùng.
+
+**Cảnh AI (Flow):** chỉ đọc `tham-chieu-flow.md` cạnh file này khi lệnh có dòng `Cảnh AI: có`, người dùng nhắc tạo ảnh/Flow/Veo, kịch bản có nhân vật diễn, hoặc người dùng chọn phương án (c) cho câu thiếu clip. Luôn duyệt ảnh trước và **báo tổng credit, chờ đồng ý rồi mới tạo video**, kể cả khi lệnh đủ thông tin.
 
 ## Thư mục gốc
 
@@ -102,8 +105,8 @@ Toàn bộ quy tắc dưới đây rút từ góp ý thật của người dùng
 - **Nhịp chậm, không vội** (người dùng góp ý 08/12/2026: video cắt quá nhanh, người xem chưa kịp hình dung): mỗi cảnh **tối thiểu 2.5s, trung bình 4–5s**; thường một câu lời đọc = một cảnh, câu dài lắm mới chia 2. Đổi cảnh trong khoảng nghỉ giữa câu, không giữa cụm từ. Không dùng chuỗi cắt nhanh dưới 1s (kể cả khi liệt kê Toán/Lý/Hóa — để một cảnh lật/chỉ tab là đủ). Clip ngắn hơn câu thì làm chậm tối đa 0.85x hoặc nối thêm clip.
 - Nhãn trên màn hình cũng giữ lâu: mỗi nhãn ≥ 2s, ưu tiên một nhãn cho cả câu thay vì đổi theo từng vế.
 - Hai cảnh mở đầu (hook) bật `pushin` (zoom chậm vào).
-- Câu nào không có clip phù hợp → liệt kê trong **Gói duyệt** (bước 5), mỗi câu kèm 2 lựa chọn: (a) cảnh gần nghĩa nhất có sẵn kèm đoạn cắt; (b) mô tả cảnh cần tìm thêm trên Douyin/quay thêm (hành động, góc máy, 3–8s, dọc).
-- Tắt tiếng gốc của clip trừ khi người dùng muốn giữ.
+- Câu nào không có clip phù hợp → liệt kê trong **Gói duyệt** (bước 5), mỗi câu kèm 3 lựa chọn: (a) cảnh gần nghĩa nhất có sẵn kèm đoạn cắt; (b) mô tả cảnh cần tìm thêm trên Douyin/quay thêm (hành động, góc máy, 3–8s, dọc); (c) tạo cảnh AI bằng Flow, kèm số credit ước tính (chỉ cảnh người/bối cảnh, không cho cảnh sản phẩm hay trang sách).
+- Tắt tiếng gốc của clip trừ khi người dùng muốn giữ (cảnh AI có thoại: xem `tham-chieu-flow.md` bước 8).
 
 ### 5. Hook (0 → lúc lộ sản phẩm)
 - **Chọn kiểu hook:** lệnh edit có dòng `Hook: <ten-kieu>` → đọc `GOC\hook\<ten-kieu>.md` và làm đúng theo đó, thay chữ/số theo câu mở đầu của giọng đọc. Không ghi → đưa 5 kiểu bằng ảnh ở **Gói duyệt** bước 2 (cách vẽ, lưu kiểu mới, xử lý kiểu ⏳ đều ở đó). Luôn tuân thủ "Không được nói", không tự đặt số.
@@ -202,7 +205,7 @@ Nhạc nền: truyen_cam_hung
 ```
 → không hỏi duyệt; tự phân cảnh trong `ke-hoach.json`, dựng, tự kiểm tra, xuất luôn.
 - Thư mục có giọng đọc → làm thẳng. Chưa có giọng đọc → tự viết kịch bản và tạo giọng luôn (không dừng duyệt lời đọc).
-- Việc lẽ ra phải hỏi thì tự chọn theo phương án đề xuất và ghi lý do vào `ke-hoach.md`: câu vi phạm "Không được nói" → **cắt** câu đó nếu cắt được mà lời vẫn liền mạch, chỉ giữ khi vi phạm nhẹ (không hứa điểm, không số liệu bịa, không chê học sinh); câu thiếu clip → dùng cảnh gần nghĩa nhất (phương án a); gợi ý bổ sung → áp dụng những gợi ý hợp phong cách và chỉ dùng thông tin người dùng đã đưa.
+- Việc lẽ ra phải hỏi thì tự chọn theo phương án đề xuất và ghi lý do vào `ke-hoach.md`: câu vi phạm "Không được nói" → **cắt** câu đó nếu cắt được mà lời vẫn liền mạch, chỉ giữ khi vi phạm nhẹ (không hứa điểm, không số liệu bịa, không chê học sinh); câu thiếu clip → dùng cảnh gần nghĩa nhất (phương án a), không tự tạo cảnh AI vì tốn credit; gợi ý bổ sung → áp dụng những gợi ý hợp phong cách và chỉ dùng thông tin người dùng đã đưa.
 - Ưu đãi có chi tiết lời đọc không nói (ví dụ "chỉ còn 12 suất") → đưa thành chữ trên hình ở cảnh cuối.
 - Báo cáo cuối (sau khi xuất) phải kể ngắn: các quyết định đã tự chọn (câu đã cắt/giữ, cảnh thay thế, gợi ý đã áp dụng), để người dùng góp ý sửa sau.
 - Thiếu một trong ba dòng (phong cách / Hook / Nhạc nền) → hỏi đúng dòng còn thiếu ở Bước 0, hoặc gửi Gói duyệt như dưới.
@@ -222,7 +225,7 @@ Khi lệnh thiếu phong cách, Hook hoặc Nhạc nền (xem mục trên), trư
    - Xem các bài trong `GOC\nhac\` (tên có từ cảm xúc; đo nhanh nhịp/độ dài bằng ffprobe/librosa nếu cần) và video nào đã dùng bài nào (`ke-hoach.md` các video gần nhất); đề xuất 1 bài chính + 1–2 phương án, mỗi bài 1 dòng lý do (hợp nhịp phong cách, cảm xúc lời đọc, chưa dùng gần đây).
    - Kèm **từ khóa tìm nhạc** để người dùng tự tìm (tiếng Anh, 3–5 cụm, ví dụ "warm inspirational piano 80 bpm", "upbeat ukulele vlog no vocals") + nhịp/cảm xúc gợi ý; nhạc không lời, có quyền dùng (thư viện âm thanh TikTok/CapCut, YouTube Audio Library…).
 5. **Việc cần quyết + gợi ý bổ sung** (gộp vào cùng gói, không hỏi vòng riêng):
-   - Việc bắt buộc quyết: câu vi phạm "Không được nói" (cắt – đề xuất / giữ / lồng lại), câu thiếu clip (lựa chọn a/b ở mục 4).
+   - Việc bắt buộc quyết: câu vi phạm "Không được nói" (cắt – đề xuất / giữ / lồng lại), câu thiếu clip (lựa chọn a/b/c ở mục 4).
    - 3–5 gợi ý **cụ thể cho video này**, mỗi gợi ý 1 dòng kèm lý do: cảnh trước – sau / cách cũ – cách mới; nhãn nhấn ở câu quan trọng; rút đoạn kéo dài, đẩy đoạn hay lên sớm; cảnh kêu gọi rõ hơn (chỉ dùng thông tin người dùng đã đưa); bằng chứng xã hội (chỉ khi có số liệu thật); điểm lệch so với phong cách đã chọn.
 6. **Hỏi duyệt một lần** bằng công cụ hỏi dạng lựa chọn: kiểu hook, nhạc (nếu chưa chỉ định), các việc bắt buộc quyết, gợi ý muốn áp dụng (cho chọn nhiều, kèm ô nhập riêng). Chỉ khi người dùng duyệt ("được rồi", "duyệt", "ok", chọn kiểu…) mới lập `ke-hoach.md` / `ke-hoach.json` theo đúng lựa chọn và dựng luôn, không hỏi thêm. "Dựng luôn" → dựng theo đề xuất. Góp ý → sửa rồi gửi lại phần bị đổi.
 7. Gợi ý được chọn mang tính lâu dài → sau khi xuất, hỏi có lưu vào hồ sơ phong cách không.
@@ -295,7 +298,7 @@ Video mẫu nằm trong `kho-phong-cach\` (một phong cách có thể có nhi�
 
 ## Quy tắc chung
 
-- Trước khi dựng chỉ hỏi hai lần: Bước 0 (chỉ thứ còn thiếu) và Gói duyệt. Lệnh đủ phong cách + Hook + Nhạc nền thì không hỏi lần nào, dựng luôn. Ngoài ra tự quyết và ghi lý do trong `ke-hoach.md`.
+- Trước khi dựng chỉ hỏi hai lần: Bước 0 (chỉ thứ còn thiếu) và Gói duyệt. Lệnh đủ phong cách + Hook + Nhạc nền thì không hỏi lần nào, dựng luôn (ngoại lệ: có cảnh AI thì vẫn phải duyệt ảnh và credit). Ngoài ra tự quyết và ghi lý do trong `ke-hoach.md`.
 - Không tự đặt ưu đãi, giá hay con số về sản phẩm.
 - Không ghi đè hay đổi tên file gốc; file trung gian để trong `_tmp` của thư mục làm việc (không để file tạm trong `phong-cach\`, `hook\` hay các thư viện dùng chung).
 - Người dùng góp ý sau khi xem thì sửa đúng chỗ đó rồi xuất lại (sửa `ke-hoach.json`, chạy lại dung.py). Nếu góp ý mang tính lâu dài ("lần sau phụ đề to hơn") thì hỏi có cập nhật vào hồ sơ phong cách không.

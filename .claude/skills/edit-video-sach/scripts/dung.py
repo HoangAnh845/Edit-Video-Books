@@ -238,7 +238,7 @@ for ig in CFG.get("images", []):
 for tx in CFG.get("texts", []):
     im, bx = fx.chart_text(tx[2], tx[3], tx[4], tx[5], tx[6])
     add(El(im, bx, tx[0], tx[1], tx[7] if len(tx) > 7 else "pop"), "pop")
-# chữ Montserrat (phong-cach_22-12): [start, end, text, cx, cy, size, "trang"|"vang"|"dai-vang"|"dai-do"|"dai-cam", anim?, sfx?]
+# chữ Montserrat (bang-xanh-anh-dan-phu-de-nhay-chu): [start, end, text, cx, cy, size, "trang"|"vang"|"dai-vang"|"dai-do"|"dai-cam", anim?, sfx?]
 for mt in CFG.get("mtexts", []):
     im, bx = fx.mtext(mt[2], mt[6], mt[3], mt[4], mt[5])
     add(El(im, bx, mt[0], mt[1], mt[7] if len(mt) > 7 else "pop"), mt[8] if len(mt) > 8 else "pop")

@@ -100,9 +100,20 @@ def subtitle(lines, cy=1300, size=58, style="dark"):
         return subtitle_box(lines, cy, size)
     if style == "oswald":   # vlog-goc-hoc-tap-tuyet-chieu bản người dùng duyệt (TLH_26_v2): Oswald-Bold, hộp đen 50% bo góc
         return subtitle_box(lines, cy, size, oswald=True)
-    if style == "hopvang":  # phong-cach_22-12_1: hộp vàng bo góc, chữ đen Oswald
+    if style == "tin":      # ban-tin-de-thi-bay-sai, phần đề: thanh xanh đậm có vạch vàng, 1 dòng
+        return subtitle_tin(lines, cy, size)
+    if style == "vangdo":   # ban-tin-de-thi-bay-sai, phần sách: Oswald vàng viền đỏ dày + viền trắng ngoài
+        return subtitle_vangdo(lines, cy, size)
+    if style == "hoptrang": # ban-tin-de-thi-bay-sai, cầu nối: hộp trắng bo góc chữ đen
+        return subtitle_hopvang(lines, cy, size, (255, 255, 255, 255))
+    if style == "hopvang":  # ba-y-nen-ke-o-hop-vang: hộp vàng bo góc, chữ đen Oswald
         return subtitle_hopvang(lines, cy, size)
-    if style == "nhay":     # phong-cach_22-12: 1–3 chữ in hoa nghiêng, chữ đang đọc màu vàng, không hộp
+    if style == "mont":     # bai-giang-tieng-anh-icon-net-nen-xanh-dem: Montserrat trắng viền xanh đen, không hộp
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img); f = mont(size)
+        for i, l in enumerate(lines):
+            p = parse(l); draw_rich(img, d, p, f, (W - run_width(d, p, f, size)) / 2, cy + (i - (len(lines) - 1) / 2) * size * 1.3, size, stroke=max(3, round(size * 0.08)), stroke_fill=(8, 12, 28, 255))
+        return img
+    if style == "nhay":     # bang-xanh-anh-dan-phu-de-nhay-chu: 1–3 chữ in hoa nghiêng, chữ đang đọc màu vàng, không hộp
         return subtitle_nhay(lines, cy, size)
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -172,12 +183,30 @@ def subtitle_box(lines, cy, size, oswald=False):
     return img
 
 
-def subtitle_hopvang(lines, cy, size):
+def subtitle_tin(lines, cy, size):
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    lh = int(size * 1.35); ps = [parse(l) for l in lines]; w0 = W - 180
+    while size > 34 and max(run_width(d, p, osw(size), size) for p in ps) > w0 - 60: size -= 2
+    f = osw(size); y0, y1 = cy - lh * len(lines) / 2 - 16, cy + lh * len(lines) / 2 + 16
+    d.rounded_rectangle([90, y0, W - 90, y1], 18, fill=(12, 32, 84, 240)); d.rounded_rectangle([90, y0 + 12, 100, y1 - 12], 5, fill=(255, 206, 60, 255))
+    for i, p in enumerate(ps): draw_rich(img, d, p, f, (W - run_width(d, p, f, size)) / 2, cy + (i - (len(ps) - 1) / 2) * lh, size)
+    return img
+
+
+def subtitle_vangdo(lines, cy, size):
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img); f, lh = osw(size), int(size * 1.4)
+    ps = [parse(l, (255, 226, 40, 255)) for l in lines]
+    for st, sf in ((size * 0.2, WHITE), (size * 0.12, (150, 18, 22, 255))):
+        for i, p in enumerate(ps): draw_rich(img, d, p, f, (W - run_width(d, p, f, size)) / 2, cy + (i - (len(ps) - 1) / 2) * lh, size, stroke=round(st), stroke_fill=sf)
+    return img
+
+
+def subtitle_hopvang(lines, cy, size, nen=(255, 216, 0, 255)):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     f = osw(size); eh, lh = int(size * 0.95), int(size * 1.38)
     ps = [parse(l, BLACK) for l in lines]; ws = [run_width(d, p, f, eh) for p in ps]
     bw, bh = max(ws) + size * 1.3, lh * len(lines) + size * 0.75
-    d.rounded_rectangle([(W - bw) / 2, cy - bh / 2, (W + bw) / 2, cy + bh / 2], radius=int(size * 0.5), fill=(255, 216, 0, 255))
+    d.rounded_rectangle([(W - bw) / 2, cy - bh / 2, (W + bw) / 2, cy + bh / 2], radius=int(size * 0.5), fill=nen)
     for i, (p, w) in enumerate(zip(ps, ws)):
         draw_rich(img, d, p, f, (W - w) / 2, cy + (i - (len(lines) - 1) / 2) * lh, eh)
     return img
@@ -285,7 +314,7 @@ def card_rows(title, items, y_top=240, width=880):
     return base, rows
 
 
-# ---------- phong cách phong-cach_22-12 (bảng xanh ảnh dán + phụ đề nhảy chữ) ----------
+# ---------- phong cách bang-xanh-anh-dan-phu-de-nhay-chu (bảng xanh ảnh dán + phụ đề nhảy chữ) ----------
 MONTSERRAT = (APPDATA + "/CapCut/User Data/Cache/effect/7415664293070343429/"
               "166fa18cb4a14910b2f70db3d60274d6/Montserrat-Bold.otf")
 
@@ -308,7 +337,7 @@ def subtitle_nhay(lines, cy, size):
 
 MKIND = {"trang": ((255, 255, 255), None), "vang": ((245, 196, 15), None),
          "dai-vang": ((255, 255, 255), (245, 196, 15)), "dai-do": ((255, 255, 255), (225, 35, 45)), "dai-cam": ((255, 255, 255), (235, 120, 15)),
-         # o-*: Oswald viền đen (phong-cach_22-12_1); o-hop-*: hộp bo góc
+         # o-*: Oswald viền đen (ba-y-nen-ke-o-hop-vang); o-hop-*: hộp bo góc
          "o-vang": ((255, 235, 0), None), "o-trang": ((255, 255, 255), None), "o-do": ((240, 30, 35), None),
          "o-hop-vang": ((15, 15, 15), (255, 216, 0)), "o-hop-do": ((255, 255, 255), (225, 25, 31))}
 
